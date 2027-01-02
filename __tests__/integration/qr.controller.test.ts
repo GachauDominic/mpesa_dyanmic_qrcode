@@ -40,10 +40,12 @@ describe("QR controller routes", () => {
   it("generates a QR for valid input", async () => {
     const result = {
       id: "qr-1",
+      refNo: "ref-1",
       amount: 250,
+      channel: "TILL",
       status: "PENDING",
       qrCodeDataUri: "data:image/png;base64,abc",
-    };
+    } as const;
     mockedGenerate.mockResolvedValue(result);
 
     const response = await request(app)
