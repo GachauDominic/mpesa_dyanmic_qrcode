@@ -38,7 +38,7 @@ describe("merchant controller routes", () => {
       merchantId: "merchant-1",
       businessName: "Kiboko Shop",
       channel: { type: "TILL", cpi: "123456" },
-    };
+    } as const;
     mockedCreateMerchant.mockResolvedValue(result);
 
     const response = await request(app)
@@ -60,7 +60,12 @@ describe("merchant controller routes", () => {
   });
 
   it("adds a channel to the merchant in the route", async () => {
-    const result = { id: "channel-2", channelType: "PAYBILL", cpi: "654321" };
+    const result = {
+      id: "channel-2",
+      channelType: "PAYBILL",
+      cpi: "654321",
+      isDefault: true,
+    } as const;
     mockedAddChannel.mockResolvedValue(result);
 
     const response = await request(app)
